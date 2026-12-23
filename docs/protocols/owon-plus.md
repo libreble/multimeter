@@ -18,7 +18,7 @@ The decoder is a pure function (`decodeOwonPlus`, `owon-plus.ts:107`) and never 
 | Owon CM2100B | Clamp meter |
 | Rebadges | Various OEM rebadges of the above |
 
-These devices commonly advertise BLE names beginning with `OWON` or `BDM`. The driver's `namePrefixes` are `['OWON', 'BDM']` (`owon-plus.ts:271`). Because `0xFFF0` is shared with the `bdm`, `owon-old` and `voltcraft` drivers, name is only a hint — final disambiguation is by frame shape (see [Transport](#transport)).
+These devices commonly advertise BLE names beginning with `OWON` or `BDM`; a B35T+ has also been seen advertising as `LILLIPUT` (Owon's parent company). The driver's `namePrefixes` are `['OWON', 'BDM', 'LILLIPUT']` (`owon-plus.ts:275`). Because `0xFFF0` is shared with the `bdm`, `owon-old` and `voltcraft` drivers, name is only a hint — final disambiguation is by frame shape (see [Transport](#transport)).
 
 <a name="transport"></a>
 
@@ -32,7 +32,7 @@ These devices commonly advertise BLE names beginning with `OWON` or `BDM`. The d
 
 The GATT profile is declared at `owon-plus.ts:272`: `{ service: FFF0_SERVICE, notify: FFF4_NOTIFY, write: [FFF3_WRITE] }`.
 
-**Routing / disambiguation.** `match()` (`owon-plus.ts:276-279`) returns `true` whenever the `0xFFF0` service is advertised **or** the device name starts with `OWON`/`BDM`. Since the same service is claimed by the other three FFF0-family drivers, `match()` deliberately only *claims the service*; the orchestrator resolves the collision by sniffing the first notification frame.
+**Routing / disambiguation.** `match()` (`owon-plus.ts:280-284`) returns `true` whenever the `0xFFF0` service is advertised **or** the device name starts with `OWON`/`BDM`/`LILLIPUT`. Since the same service is claimed by the other three FFF0-family drivers, `match()` deliberately only *claims the service*; the orchestrator resolves the collision by sniffing the first notification frame.
 
 The frame sniffer is `looksLikeOwonPlusFrame` (`owon-plus.ts:231-234`, also wired as `sniff` at `owon-plus.ts:298`). Its rule:
 

@@ -334,10 +334,11 @@ describe('owon-plus special displays (NCV / hFE) + driver wiring', () => {
     expect(r.ts).toBe(42);
   });
 
-  it('matches on the FFF0 service and OWON/BDM name prefixes', () => {
+  it('matches on the FFF0 service and OWON/BDM/LILLIPUT name prefixes', () => {
     expect(owonPlus.match({ services: ['0000fff0-0000-1000-8000-00805f9b34fb'] })).toBe(true);
     expect(owonPlus.match({ name: 'OWON-B35' })).toBe(true);
     expect(owonPlus.match({ name: 'BDM' })).toBe(true);
+    expect(owonPlus.match({ name: 'LILLIPUT' })).toBe(true);
     expect(owonPlus.match({ name: 'Nope' })).toBe(false);
     expect(owonPlus.match({})).toBe(false);
   });

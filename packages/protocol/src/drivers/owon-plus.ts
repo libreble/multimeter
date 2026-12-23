@@ -268,10 +268,11 @@ export const owonPlus: Driver = {
   id: 'owon-plus',
   label: 'Owon (B35T+/B41T+/OW18E/CM2100B)',
   verification: 'app-verified',
-  // These meters commonly advertise names like "BDM"/"OWON"; FFF0 is shared with bdm/owon-old/
-  // voltcraft, so `match` only claims the service and the orchestrator disambiguates by frame
-  // shape via `looksLikeOwonPlusFrame`.
-  namePrefixes: ['OWON', 'BDM'],
+  // These meters commonly advertise names like "BDM"/"OWON", and a B35T+ has been seen as
+  // "LILLIPUT" (Owon's parent company); FFF0 is shared with bdm/owon-old/voltcraft, so `match`
+  // only claims the service and the orchestrator disambiguates by frame shape via
+  // `looksLikeOwonPlusFrame`.
+  namePrefixes: ['OWON', 'BDM', 'LILLIPUT'],
   gatt: { service: FFF0_SERVICE, notify: FFF4_NOTIFY, write: [FFF3_WRITE] },
 
   // FFF0 is shared; return true when the service (or a known name prefix) is present and let the
@@ -279,7 +280,8 @@ export const owonPlus: Driver = {
   match: ctx =>
     (ctx.services?.includes(FFF0_SERVICE) ?? false) ||
     (ctx.name?.startsWith('OWON') ?? false) ||
-    (ctx.name?.startsWith('BDM') ?? false),
+    (ctx.name?.startsWith('BDM') ?? false) ||
+    (ctx.name?.startsWith('LILLIPUT') ?? false),
 
   createFramer: () => new OwonPlusFramer(),
 

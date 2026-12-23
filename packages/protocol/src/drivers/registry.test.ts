@@ -34,6 +34,7 @@ describe('allNamePrefixes', () => {
     expect(prefixes.filter(p => p === 'BDM')).toHaveLength(1);
     expect(prefixes.filter(p => p === 'OWON')).toHaveLength(1);
     expect(prefixes).toContain('UT60BT');
+    expect(prefixes).toContain('LILLIPUT');
   });
 });
 
@@ -57,6 +58,7 @@ describe('selectDriver', () => {
   it('selects by advertised name prefix', () => {
     expect(selectDriver({ name: 'UT60BT-1234' })?.id).toBe('uni-t');
     expect(selectDriver({ name: 'AICARE-9' })?.id).toBe('ai-care');
+    expect(selectDriver({ name: 'LILLIPUT' })?.id).toBe('owon-plus');
   });
 
   it('on the shared FFF0 service returns the first registered candidate (bdm)', () => {
